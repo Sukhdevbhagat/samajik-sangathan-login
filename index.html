@@ -1,0 +1,63 @@
+here<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>सामाजिक संगठन प्रबंधन प्रणाली</title>
+</head>
+<body>
+  <h2>सामाजिक संगठन प्रबंधन प्रणाली</h2>
+  <p>अपने Gmail से लॉगिन करें।</p>
+
+  <button id="loginButton">Google से लॉगिन करें</button>
+  <p id="status"></p>
+
+  <script type="module">
+    import { initializeApp }
+      from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBwC8p0LeMKFzpBR6Xw6sGYbw0mmf2tqos",
+      authDomain: "samajik-sangathan-27306.firebaseapp.com",
+      projectId: "samajik-sangathan-27306",
+      storageBucket: "samajik-sangathan-27306.firebasestorage.app",
+      messagingSenderId: "821990187417",
+      appId: "1:821990187417:web:7db079677e5e5f7d7bf308"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    document.getElementById("loginButton")
+      .addEventListener("click", async function() {
+        try {
+          document.getElementById("status").innerText =
+            "लॉगिन हो रहा है...";
+
+          const result = await signInWithPopup(auth, provider);
+          const token = await result.user.getIdToken();
+
+          document.getElementById("status").innerText =
+            "लॉगिन सफल।";
+
+          const appUrl =
+            "https://script.google.com/macros/s/AKfycbya_odyyVzGSFVLuVqGIgBjfPB5-lRaPg2HyInPuSsCXogKNnkum2BbW0xlutquRSJ9/exec";
+
+          window.location.href =
+            appUrl + "#firebaseToken=" + encodeURIComponent(token);
+
+        } catch (error) {
+          document.getElementById("status").innerText =
+            "लॉगिन त्रुटि: " + error.message;
+        }
+      });
+  </script>
+</body>
+</html>
