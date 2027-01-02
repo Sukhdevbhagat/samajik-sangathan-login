@@ -51,7 +51,7 @@ here<!DOCTYPE html>
             "https://script.google.com/macros/s/AKfycbya_odyyVzGSFVLuVqGIgBjfPB5-lRaPg2HyInPuSsCXogKNnkum2BbW0xlutquRSJ9/dev";
 
           window.location.href =
-            appUrl + "#firebaseToken=" + encodeURIComponent(token);
+            appUrl + "?firebaseToken=" + encodeURIComponent(token);
 
         } catch (error) {
           document.getElementById("status").innerText =
