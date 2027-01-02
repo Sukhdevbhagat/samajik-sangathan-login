@@ -50,8 +50,9 @@ here<!DOCTYPE html>
           const appUrl =
             "https://script.google.com/macros/s/AKfycbya_odyyVzGSFVLuVqGIgBjfPB5-lRaPg2HyInPuSsCXogKNnkum2BbW0xlutquRS9J/dev";
 
-          window.location.href =
-            appUrl + "?firebaseToken=" + encodeURIComponent(token);
+          window.location.assign(
+  appUrl + "?firebaseToken=" + encodeURIComponent(token)
+);
 
         } catch (error) {
           document.getElementById("status").innerText =
